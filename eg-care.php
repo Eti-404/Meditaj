@@ -161,6 +161,7 @@ add_action(
 \EGCare\Nonce::init();
 \EGCare\SingleDoctor::init();
 \EGCare\SpecialtyArchive::init();
+\EGCare\Seo::init();
 \EGCare\SearchRedirect::init();
 \EGCare\Cache::init();
 \EGCare\SecureUploads::init();
