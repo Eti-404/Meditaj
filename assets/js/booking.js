@@ -263,6 +263,34 @@ document.addEventListener('DOMContentLoaded', function() {
 			.filter(Boolean);
 	}
 
+	// Specialty names by slug, filled in as the filter loads them, so the
+	// heading can name what is ticked without another request.
+	const specialtyNames = {};
+
+	/**
+	 * Name the list after the specialty being shown.
+	 *
+	 * One specialty ticked: "Cardiology Doctors". None, or several: the
+	 * general heading. The words come from the template's data attributes,
+	 * so they are translated in one place.
+	 */
+	function updateHeading() {
+		const heading = document.getElementById('eg-care-booking-title');
+
+		if ( ! heading ) {
+			return;
+		}
+
+		const chosen = selectedSpecialties();
+		let text = heading.dataset.default || heading.textContent;
+
+		if ( 1 === chosen.length && specialtyNames[chosen[0]] ) {
+			text = String(heading.dataset.pattern || '%s').replace('%s', specialtyNames[chosen[0]]);
+		}
+
+		heading.textContent = text;
+	}
+
 	// Where the doctor list was when it was left, so the doctor's page can
 	// offer a way back to the same filtered list rather than to a bare one.
 	const LIST_URL_KEY = 'eg_care_list_url';
@@ -531,11 +559,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
 					const text = document.createElement('span');
 					text.textContent = spec.name;
+					specialtyNames[spec.slug] = spec.name;
 
 					label.appendChild(box);
 					label.appendChild(text);
 					specBox.appendChild(label);
 				});
+
+				updateHeading();
 			})
 			.catch(() => {
 				specBox.innerHTML = '<p class="eg-care-filter-loading">Specialties could not be loaded.</p>';
@@ -561,6 +592,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			state.search = document.getElementById('filter-search').value;
 			saveState();
 			filtersToUrl();
+			updateHeading();
 		}
 
 		function currentFilters() {

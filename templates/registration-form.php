@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php else : ?>
 
 		<div class="eg-care-register-header">
-			<h2 class="eg-care-register-title"><?php esc_html_e( 'Register as a Doctor', 'eg-care' ); ?></h2>
+			<h1 class="eg-care-register-title"><?php esc_html_e( 'Register as a Doctor', 'eg-care' ); ?></h1>
 			<p class="eg-care-register-desc"><?php esc_html_e( 'Join our telemedicine platform as a verified doctor or healthcare professional', 'eg-care' ); ?></p>
 		</div>
 
