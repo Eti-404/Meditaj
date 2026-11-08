@@ -117,6 +117,14 @@ class Shortcodes {
 			return;
 		}
 
+		// Counted after the nonce, so a forged post costs nothing, and before
+		// any work, so a flood never reaches wp_create_user().
+		$wait = RateLimit::hit_registration();
+		if ( $wait ) {
+			self::$errors[] = RateLimit::message( $wait );
+			return;
+		}
+
 		// Sanitize inputs.
 		$username    = sanitize_user( $_POST['reg_username'] );
 		$email       = sanitize_email( $_POST['reg_email'] );

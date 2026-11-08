@@ -159,6 +159,7 @@ add_action(
 \EGCare\Roles::init();
 \EGCare\Shortcodes::init();
 \EGCare\Nonce::init();
+\EGCare\RateLimit::init();
 \EGCare\SingleDoctor::init();
 \EGCare\SpecialtyArchive::init();
 \EGCare\Seo::init();
