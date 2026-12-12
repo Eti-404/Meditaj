@@ -1,0 +1,4 @@
+# Created by the Claude desktop app when it hands over a deliverable.
+# Audit reports, migration scripts and similar - not part of the plugin.
+Claude outputs/
+docs
