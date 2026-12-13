@@ -1,5 +1,7 @@
 # EG Care - Advanced Telemedicine Booking & Consultation System
 
+**Live site:** https://meditaj.com
+
 EG Care is a comprehensive, production-ready WordPress telemedicine plugin designed to handle end-to-end patient booking journeys, online/offline instant video calls, scheduled consultations, checkout gateways, and provider payouts. 
 
 Powered by **Agora RTC Web SDK** (Version 007 AccessToken v2) and integrated with **SSLCommerz Payment Gateway**, it bridges patients, doctors, and platform administrators with robust, secure WebRTC technologies.
